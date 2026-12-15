@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173f32">
+<title>第八課・水神的指引｜森林尋水之旅</title>
+<style>
+:root{--deep:#173f32;--green:#2f6b4f;--leaf:#8eae75;--mint:#e8f0df;--cream:#fbf7e9;--sand:#e6d5ad;--rust:#a94f37;--gold:#d5a64b;--ink:#26352c;--muted:#68776b;--white:#fffdf7;--shadow:0 12px 32px #173f3218}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.7}
+button,input{font:inherit}button{cursor:pointer}.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(115deg,#102e27ee,#1c513eee),radial-gradient(ellipse at 80% 15%,#9ebd75 0,transparent 36%),linear-gradient(#234e3e,#102c26);padding:34px 20px 30px}
+.hero:before,.hero:after{content:"";position:absolute;bottom:-45px;width:240px;height:190px;background:#315f45;border-radius:100% 0 0 0;transform:rotate(-12deg);opacity:.55}.hero:before{left:-55px}.hero:after{right:-60px;transform:scaleX(-1) rotate(-12deg);background:#66865c}
+.hero-inner{max-width:1050px;margin:auto;position:relative;z-index:1}.tribal-band{height:12px;margin:0 0 20px;background:repeating-linear-gradient(135deg,transparent 0 10px,#e1b65f 10px 13px,transparent 13px 23px),repeating-linear-gradient(45deg,#9f4c38 0 7px,#f0d99c 7px 10px,#244f3e 10px 18px);border:1px solid #e7cb8c;border-radius:3px;opacity:.95}
+.kicker{letter-spacing:.18em;color:#e8d39e;font-size:.82rem;font-weight:800}.hero h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.2;margin:8px 0 10px;letter-spacing:.05em}.hero p{max-width:680px;color:#e5eee2;margin:0}.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.pill{border:1px solid #ffffff55;background:#ffffff14;border-radius:30px;padding:5px 12px;font-size:.86rem}
+.container{max-width:1050px;margin:auto;padding:22px 18px 60px}.student-card{background:var(--white);padding:16px 18px;border-radius:16px;box-shadow:var(--shadow);display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:-3px}.student-card label{font-weight:700;color:var(--deep)}.student-card input{border:1px solid #cbd7c7;border-radius:9px;padding:9px 11px;background:#fff;min-width:110px;max-width:180px;outline-color:var(--green)}
+.progress-wrap{margin:22px 0 18px;background:#e4e8db;border-radius:99px;height:12px;overflow:hidden}.progress{height:100%;width:0;background:linear-gradient(90deg,#6f985f,#d1a64c);transition:width .35s}
+.progress-label{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;margin-bottom:-14px}
+.layout{display:grid;grid-template-columns:245px 1fr;gap:20px;align-items:start}.nav{position:sticky;top:12px;background:#f1f0e4;border:1px solid #dce3d3;border-radius:16px;padding:12px}.nav-title{font-weight:900;color:var(--deep);padding:7px 10px}.nav button{width:100%;text-align:left;border:0;background:transparent;color:#4b5d4e;padding:10px 11px;border-radius:10px;margin:2px 0}.nav button.active,.nav button:hover{background:#dce8d4;color:#173f32;font-weight:800}.nav small{display:block;color:#809080;font-size:.75rem}.nav .done{float:right;color:#47784d;font-weight:900}
+main{min-width:0}.mission{display:none;background:var(--white);border-radius:18px;padding:clamp(18px,3vw,30px);box-shadow:var(--shadow);border:1px solid #e7e6d9}.mission.active{display:block;animation:fade .25s ease}@keyframes fade{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
+.mission-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:18px}.number{flex:0 0 46px;height:46px;border-radius:14px;background:var(--deep);color:#f4dda4;display:grid;place-items:center;font-weight:900;font-size:1.2rem}.mission h2{margin:0;color:var(--deep);font-size:1.45rem}.sub{margin:2px 0;color:var(--muted);font-size:.92rem}
+.story{background:#edf3e7;border-left:4px solid var(--leaf);padding:13px 16px;border-radius:0 12px 12px 0;margin:15px 0}.story strong{color:var(--deep)}
+.question{padding:16px 0;border-bottom:1px dashed #d9dfd3}.question:last-child{border-bottom:0}.qtitle{font-weight:800;margin-bottom:9px}.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}.option{border:1px solid #cbd7c7;background:#fff;border-radius:10px;padding:9px 11px;text-align:left;color:var(--ink)}.option:hover{border-color:var(--green);background:#f2f7ee}.option.selected{background:#e4efdf;border:2px solid var(--green);padding:8px 10px;font-weight:800}.option.correct{border-color:#47834e;background:#e7f4e5}.option.wrong{border-color:#b85d48;background:#fff0eb}
+input.answer{width:min(100%,360px);border:1px solid #bac9b8;border-radius:9px;padding:10px 12px;background:white;outline-color:var(--green)}input.answer:focus{border-color:var(--green)}
+.feedback{font-size:.9rem;margin-top:8px;min-height:1.4em}.good{color:#397448;font-weight:800}.bad{color:#a64e3d;font-weight:800}.hint{display:none;background:#fff5d9;border:1px solid #ecd69b;border-radius:10px;padding:10px 13px;margin-top:9px;color:#6b5427;font-size:.9rem}.hint.show{display:block}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.btn{border:0;border-radius:10px;padding:10px 17px;font-weight:800}.primary{background:var(--deep);color:white}.secondary{background:#e7eddf;color:var(--deep)}.outline{background:transparent;border:1px solid #b7c6b4;color:var(--deep)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.note{font-size:.86rem;color:var(--muted)}.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.match-item{background:#f4f5ec;border-radius:12px;padding:12px}.match-item select{width:100%;margin-top:7px;border:1px solid #c6d2c2;padding:8px;border-radius:8px;background:#fff}
+.summary{background:#173f32;color:#fff;border-radius:14px;padding:17px;margin-top:17px}.summary h3{margin:0 0 6px;color:#f2d99b}.summary p{margin:4px 0;color:#edf3e8}.result{font-size:1.15rem;font-weight:900;color:#f1d58e}
+.footer-band{margin-top:26px;height:10px;background:repeating-linear-gradient(135deg,#a94f37 0 8px,#e9d19a 8px 11px,#244f3e 11px 20px);border-radius:3px}
+footer{text-align:center;color:#738173;font-size:.82rem;padding:24px 12px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.nav{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}.nav-title{grid-column:1/-1}.nav button{font-size:.88rem}.student-card input{max-width:none;flex:1}.match-grid{grid-template-columns:1fr}}
+@media print{.hero{padding:15px}.nav,.actions,.student-card,.progress-wrap,.progress-label{display:none!important}.layout{display:block}.mission{display:block!important;box-shadow:none;page-break-inside:avoid;margin-bottom:12px}.container{padding:10px}.hero:before,.hero:after{display:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="hero-inner">
+  <div class="tribal-band"></div>
+  <div class="kicker">國中國文・課文探索任務</div>
+  <h1>第八課｜水神的指引</h1>
+  <p>走進森林，學會傾聽。跟著作者與父親尋找失落的水源，讀懂自然的回應，也找回知足、感恩與珍惜的心。</p>
+  <div class="hero-meta"><span class="pill">🌿 森林尋水之旅</span><span class="pill">💧 六個學習任務</span><span class="pill">🪶 自主學習・即時回饋</span></div>
+ </div>
+</header>
+<div class="container">
+ <section class="student-card">
+  <label>班級 <input id="className" placeholder="例如：903"></label>
+  <label>座號 <input id="seatNo" placeholder="座號" inputmode="numeric"></label>
+  <label>姓名 <input id="studentName" placeholder="請輸入姓名"></label>
+  <span class="note">完成後可查看總成績；資料只保留在目前瀏覽器。</span>
+ </section>
+ <div class="progress-label"><span>森林探索進度</span><strong id="progressText">0 / 6 任務完成</strong></div>
+ <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+ <div class="layout">
+  <nav class="nav" aria-label="學習任務">
+   <div class="nav-title">🌲 尋水路線</div>
+   <button class="active" data-go="0">01　出發前的線索 <small>審題・預測</small><span class="done"></span></button>
+   <button data-go="1">02　走進森林 <small>段落概覽</small><span class="done"></span></button>
+   <button data-go="2">03　打開五感 <small>語句詮釋</small><span class="done"></span></button>
+   <button data-go="3">04　尋找水源地 <small>價值・消失原因</small><span class="done"></span></button>
+   <button data-go="4">05　聽見老獵人的故事 <small>人物・價值觀</small><span class="done"></span></button>
+   <button data-go="5">06　帶著體悟回家 <small>篇章・寫作手法・總測驗</small><span class="done"></span></button>
+  </nav>
+  <main>
+   <section class="mission active" data-mission="0">
+    <div class="mission-head"><div class="number">01</div><div><h2>出發前的線索</h2><p class="sub">審題與預測｜先從篇名推敲文章方向</p></div></div>
+    <div class="story">想像你正站在山林入口。眼前有一條通往深處的小徑，出發前先讀懂篇名：<strong>「找尋失落的水源」</strong>。</div>
+    <div class="question" data-q="q1" data-answer="敘事">
+     <div class="qtitle">1. 依據學習單，本文主要屬於哪一種文本表述？</div>
+     <div class="options"><button class="option">寫景</button><button class="option">敘事</button><button class="option">議論</button><button class="option">說明</button></div><div class="feedback"></div>
+    </div>
+    <div class="question" data-q="q2" data-answer="原住民族與自然的關係">
+     <div class="qtitle">2. 從篇名及作者原住民族的身分推測，文章可能與什麼主題有關？</div>
+     <div class="options"><button class="option">都市生活與科技</button><button class="option">原住民族與自然的關係</button><button class="option">古代戰爭</button><button class="option">校園成長故事</button></div><div class="feedback"></div>
+    </div>
+    <div class="question" data-q="q3" data-answer="多採用第一人稱、融入原住民族語言、用語淺顯而質樸">
+     <div class="qtitle">3. 下列哪一組符合學習單整理的原住民族文學特色？</div>
+     <div class="options"><button class="option">多用艱深典故、第三人稱、華麗辭藻</button><button class="option">多採用第一人稱、融入原住民族語言、用語淺顯而質樸</button><button class="option">只寫景物、不寫人物</button></div><div class="feedback"></div>
+    </div>
+    <div class="actions"><button class="btn secondary" onclick="showHints(0)">查看提示</button><button class="btn primary" onclick="checkMission(0)">檢查本關答案</button><button class="btn outline" onclick="go(1)">前往下一關 →</button></div>
+    <div class="hint" id="hint0">提示：本文透過作者「我」的觀察與父子對話，呈現部落生活及與自然相處的哲理。</div>
+   </section>
+
+   <section class="mission" data-mission="1">
+    <div class="mission-head"><div class="number">02</div><div><h2>走進森林：段落概覽</h2><p class="sub">摘要策略｜依照行走路線掌握文章脈絡</p></div></div>
+    <div class="story">作者與父親沿著山林前進，文章以<strong>空間移步</strong>為線索，從主林道走到水源地，最後返回主林道。</div>
+    <div class="question" data-q="q4" data-answer="走在主林道">
+     <div class="qtitle">1. 第 1～2 段主要描寫哪個場景？</div>
+     <div class="options"><button class="option">走在主林道</button><button class="option">來到水源地</button><button class="option">返回主林道</button></div><div class="feedback"></div>
+    </div>
+    <div class="question" data-q="q5" data-answer="父親訴說老獵人找尋水源的故事">
+     <div class="qtitle">2. 第 3～9 段的核心內容是什麼？</div>
+     <div class="options"><button class="option">作者回憶童年校園生活</button><button class="option">父親訴說老獵人找尋水源的故事</button><button class="option">作者描寫城市夜景</button></div><div class="feedback"></div>
+    </div>
+    <div class="question" data-q="q6" data-answer="作者珍惜自然、感恩自然饋贈">
+     <div class="qtitle">3. 第 10 段回程時，作者體會到什麼？</div>
+     <div class="options"><button class="option">自然資源取之不盡</button><button class="option">作者珍惜自然、感恩自然饋贈</button><button class="option">應該把水源帶回家販售</button></div><div class="feedback"></div>
+    </div>
+    <div class="summary"><h3>🌿 路線記憶</h3><p>第 1～2 段：走在主林道 → 感受自然聲息</p><p>第 3～9 段：來到水源地 → 聽父親說老獵人的故事、體會自然恩典</p><p>第 10 段：返回主林道 → 珍惜自然、回應自然</p></div>
+    <div class="actions"><button class="btn secondary" onclick="showHints(1)">查看提示</button><button class="btn primary" onclick="checkMission(1)">檢查本關答案</button><button class="btn outline" onclick="go(2)">前往下一關 →</button></div>
+    <div class="hint" id="hint1">提示：想像行走路線：主林道 → 水源地 → 回到主林道。</div>
+   </section>
+
+   <section class="mission" data-mission="2">
+    <div class="mission-head"><div class="number">03</div><div><h2>打開五感：聽見自然的語言</h2><p class="sub">詮釋策略｜從感官經驗讀懂自然的回應</p></div></div>
+    <div class="story">夜色降臨，作者靜下心來，聽見蟲鳴、流水與土地的聲音。自然並非沉默，而是人們逐漸忘記傾聽。</div>
+    <div class="question" data-q="q7" data-answer="敏銳">
+     <div class="qtitle">1. 「黑暗的靜，讓人能聽見自己原來就擁有的那個聽覺能力。」夜晚的靜讓人的感官變得？</div>
+     <div class="options"><button class="option">遲鈍</button><button class="option">敏銳</button><button class="option">疲倦</button></div><div class="feedback"></div>
+    </div>
+    <div class="question" data-q="q8" data-answer="說話">
+     <div class="qtitle">2. 「自然和土地呼吸的氣聲隨著蟲鳴的叫聲……」蟲鳴彷彿自然正在？</div>
+     <div class="options"><button class="option">睡覺</button><button class="option">說話</button><button class="option">消失</button></div><div class="feedback"></div>
+    </div>
+    <div class="question" data-q="q9" data-answer="全面">
+     <div class="qtitle">3. 朝天、朝地的耳朵都在聆聽，表示作者與自然進行哪一種交流？</div>
+     <div class="options"><button class="option">片面</button><button class="option">全面</button><button class="option">短暫</button></div><div class="feedback"></div>
+    </div>
+    <div class="question" data-q="q10" data-answer="靜心">
+     <div class="qtitle">4. 黑夜中無法用視覺看見景物，但只要怎麼做，就能感知自然沉靜之美？</div>
+     <div class="options"><button class="option">大聲呼喊</button><button class="option">靜心</button><button class="option">快速離開</button></div><div class="feedback"></div>
+    </div>
+    <div class="question" data-q="q11" data-answer="耳朵">
+     <div class="qtitle">5. 「自然和土地呼吸的氣聲隨著蟲鳴的叫聲」主要運用哪一種感官？</div>
+     <div class="options"><button class="option">耳朵（聽覺）</button><button class="option">眼睛（視覺）</button><button class="option">口舌（味覺）</button><button class="option">肌膚（觸覺）</button></div><div class="feedback"></div>
+    </div>
+    <div class="question" data-q="q12" data-answer="肌膚">
+     <div class="qtitle">6. 「將水潑在臉上，好涼、好涼，被水輕吻的感覺真好。」主要運用哪一種感官？</div>
+     <div class="options"><button class="option">耳朵（聽覺）</button><button class="option">眼睛（視覺）</button><button class="option">口舌（味覺）</button><button class="option">肌膚（觸覺）</button></div><div class="feedback"></div>
+    </div>
+    <div class="question" data-q="q13" data-answer="自然從未沉默，是人們逐漸遠離自然、失去傾聽與溝通的能力">
+     <div class="qtitle">7. 用自己的話解釋「自然從未啞過，只是我們一直在背離她而已」。</div>
+     <input class="answer" data-text-answer placeholder="請輸入你的理解（可參考提示）"><div class="feedback"></div>
+     <div class="note">作答重點：自然一直有聲音；人類卻逐漸遠離自然、不再傾聽。</div>
+    </div>
+    <div class="actions"><button class="btn secondary" onclick="showHints(2)">查看提示</button><button class="btn primary" onclick="checkMission(2)">檢查本關答案</button><button class="btn outline" onclick="go(3)">前往下一關 →</button></div>
+    <div class="hint" id="hint2">提示：聽覺、味覺、觸覺、視覺都能幫助人與自然溝通。不是自然沒有聲音，而是人不再靠近、不再傾聽。</div>
+   </section>
+
+   <section class="mission" data-mission="3">
+    <div class="mission-head"><div class="number">04</div><div><h2>尋找水源地：小小水滴的大大價值</h2><p class="sub">摘要策略｜整理水源地的功能與消失原因</p></div></div>
+    <div class="story">水源地的水量不大，卻是獵場中重要的水源，供應附近耕作、打獵的人，也提供部落飲水。</div>
+    <div class="question" data-q="q14" data-answer="唯一">
+     <div class="qtitle">1. 水源地在獵場中的地位是？</div>
+     <div class="options"><button class="option">眾多水源之一</button><button class="option">唯一的水源</button><button class="option">人工蓄水池</button></div><div class="feedback"></div>
+    </div>
+    <div class="question" data-q="q15" data-answer="小">
+     <div class="qtitle">2. 文中水源地的水量如何？</div>
+     <div class="options"><button class="option">非常大</button><button class="option">小</button><button class="option">完全乾涸</button></div><div class="feedback"></div>
+    </div>
+    <div class="question" data-q="q16" data-answer="部落遷走，人們離開後不再使用它">
+     <div class="qtitle">3. 水源地為什麼逐漸消失？</div>
+     <div class="options"><button class="option">有人把水全部裝走</button><button class="option">部落遷走，人們離開後不再使用它</button><button class="option">森林裡沒有下雨</button></div><div class="feedback"></div>
+    </div>
+    <div class="question" data-q="q17" data-answer="耕作、打獵、部落飲水">
+     <div class="qtitle">4. 請選出水源地的重要用途（可複選）。</div>
+     <div class="options multi"><button class="option">耕作</button><button class="option">打獵</button><button class="option">部落飲水</button><button class="option">工業發電</button></div><div class="feedback"></div>
+    </div>
+    <div class="summary"><h3>💧 核心概念</h3><p>水量雖小，卻維繫日常生活與生存需求；自然資源珍貴，不能因為看似微小就忽略它。</p></div>
+    <div class="actions"><button class="btn secondary" onclick="showHints(3)">查看提示</button><button class="btn primary" onclick="checkMission(3)">檢查本關答案</button><button class="btn outline" onclick="go(4)">前往下一關 →</button></div>
+    <div class="hint" id="hint3">提示：回想水源地附近有哪些人會使用水？文章提到部落遷走後，水源便不再像從前一樣被使用。</div>
+   </section>
+
+   <section class="mission" data-mission="4">
+    <div class="mission-head"><div class="number">05</div><div><h2>聽見老獵人的故事</h2><p class="sub">人物分析｜從信仰與行動理解自然倫理</p></div></div>
+    <div class="story">老獵人向水源懺悔，誠心溝通後得到指引。他沒有獨占水源，而是設置引水方式，讓附近的人都能取用。</div>
+    <div class="question" data-q="q18" data-answer="尊重">
+     <div class="qtitle">1. 老獵人向水源道歉、同理水源孤單的感受，表現出對自然的？</div>
+     <div class="options"><button class="option">征服</button><button class="option">尊重</button><button class="option">漠視</button></div><div class="feedback"></div>
+    </div>
+    <div class="question" data-q="q19" data-answer="竹管">
+     <div class="qtitle">2. 夢中人的指引是：在原來的水口插進什麼，水就會重新流出？</div>
+     <div class="options"><button class="option">木桶</button><button class="option">竹管</button><button class="option">水泥管</button></div><div class="feedback"></div>
+    </div>
+    <div class="question" data-q="q20" data-answer="無私分享">
+     <div class="qtitle">3. 老獵人在水滴落處放石板，讓人知道這裡有水可取，展現什麼精神？</div>
+     <div class="options"><button class="option">獨占資源</button><button class="option">無私分享</button><button class="option">販售牟利</button></div><div class="feedback"></div>
+    </div>
+    <div class="question" data-q="q21" data-answer="夠用就好">
+     <div class="qtitle">4. 老獵人認為水量不必很多，只要足夠使用即可，這是哪一種生活哲學？</div>
+     <div class="options"><button class="option">越多越好</button><button class="option">夠用就好</button><button class="option">先到先得</button></div><div class="feedback"></div>
+    </div>
+    <div class="question" data-q="q22" data-answer="禮物、恩典">
+     <div class="qtitle">5. 父親認為水源是大地給予全族的什麼？</div>
+     <div class="options"><button class="option">商品、財產</button><button class="option">禮物、恩典</button><button class="option">負擔、責任</button></div><div class="feedback"></div>
+    </div>
+    <div class="question" data-q="q23" data-answer="付出">
+     <div class="qtitle">6. 父親說，唯有親自來到水源地、親身經歷，才能真正懂得享用與受益。關鍵是？</div>
+     <div class="options"><button class="option">付出</button><button class="option">購買</button><button class="option">等待</button></div><div class="feedback"></div>
+    </div>
+    <div class="question" data-q="q24" data-answer="珍惜自然恩典，對萬物懷有真情實意與歸屬感">
+     <div class="qtitle">7. 作者回程看見老獵人把水裝在寶特瓶中，珍惜地整齊擺放。這讓作者體會到什麼？</div>
+     <input class="answer" data-text-answer placeholder="請輸入你的理解"><div class="feedback"></div>
+    </div>
+    <div class="actions"><button class="btn secondary" onclick="showHints(4)">查看提示</button><button class="btn primary" onclick="checkMission(4)">檢查本關答案</button><button class="btn outline" onclick="go(5)">前往下一關 →</button></div>
+    <div class="hint" id="hint4">提示：老獵人尊重自然、誠心溝通、分享水源；父親強調水是大地的恩典，親自付出才能體會甘甜。</div>
+   </section>
+
+   <section class="mission" data-mission="5">
+    <div class="mission-head"><div class="number">06</div><div><h2>帶著體悟回家：統整與挑戰</h2><p class="sub">篇章結構・寫作手法｜完成最後的森林測驗</p></div></div>
+    <div class="story">走完這段路，你已理解水源地的故事。最後，整理作者如何運用敘事、對話與感官描寫，傳達敬天惜物、知足感恩的生活哲學。</div>
+    <div class="question" data-q="q25" data-answer="空間">
+     <div class="qtitle">1. 本文以哪一種移步方式作為篇章線索？</div>
+     <div class="options"><button class="option">時間</button><button class="option">空間</button><button class="option">人物</button></div><div class="feedback"></div>
+    </div>
+    <div class="question" data-q="q26" data-answer="擬人">
+     <div class="qtitle">2. 「自然看在眼裡，她不說，但她在等」將自然寫得像人一樣，使用哪種修辭？</div>
+     <div class="options"><button class="option">譬喻</button><button class="option">擬人</button><button class="option">排比</button><button class="option">誇飾</button></div><div class="feedback"></div>
+    </div>
+    <div class="question" data-q="q27" data-answer="摹寫">
+     <div class="qtitle">3. 透過聲音、味道、觸感與景象呈現自然互動，主要運用哪種寫作手法？</div>
+     <div class="options"><button class="option">摹寫</button><button class="option">倒敘</button><button class="option">設問</button></div><div class="feedback"></div>
+    </div>
+    <div class="question" data-q="q28" data-answer="原話或對話">
+     <div class="qtitle">4. 作者保留祖父、老獵人與父子的原話，讓讀者感受人物情感，這是運用什麼方式？</div>
+     <div class="options"><button class="option">原話或對話</button><button class="option">景物轉換</button><button class="option">心理獨白</button></div><div class="feedback"></div>
+    </div>
+    <div class="question" data-q="q29" data-answer="敬畏自然、夠用就好、知足感恩、珍惜分享">
+     <div class="qtitle">5. 請選出本文傳達的生活哲學（可複選）。</div>
+     <div class="options multi"><button class="option">敬畏自然</button><button class="option">夠用就好</button><button class="option">知足感恩</button><button class="option">珍惜分享</button><button class="option">向自然無止境索取</button></div><div class="feedback"></div>
+    </div>
+    <div class="question" data-q="q30" data-answer="自然不是沒有聲音，而是人類逐漸遠離自然；親近、傾聽並珍惜自然，才能重新建立連結">
+     <div class="qtitle">6. 最後的思考：這篇文章想提醒現代人什麼？請用自己的話回答。</div>
+     <input class="answer" data-text-answer placeholder="寫下你的想法（至少一句話）"><div class="feedback"></div>
+     <div class="note">參考方向：自然與人的關係、傾聽、珍惜資源、感恩。</div>
+    </div>
+    <div class="actions"><button class="btn secondary" onclick="showHints(5)">查看提示</button><button class="btn primary" onclick="checkMission(5)">檢查本關答案</button><button class="btn outline" onclick="showResult()">查看學習成果</button></div>
+    <div class="hint" id="hint5">提示：本文用空間移步串連旅程，運用擬人、摹寫與人物對話，傳達與自然和諧共處、知足感恩的理念。</div>
+    <div id="finalResult" class="summary" style="display:none"><h3>🏅 森林探索完成</h3><p id="resultName"></p><div class="result" id="resultScore"></div><p id="resultMsg"></p><button class="btn secondary" onclick="window.print()">列印學習成果</button></div>
+   </section>
+  </main>
+ </div>
+ <div class="footer-band"></div>
+</div>
+<footer>第八課〈水神的指引〉互動自學學習單｜依據課程脈絡學習單與課堂 PPT 編製<br>排灣族文化視覺採幾何編織色彩靈感，非特定傳統圖紋之複製。</footer>
+<script>
+const total=6, done=new Set(), answers={};
+function go(n){
+ document.querySelectorAll('.mission').forEach((el,i)=>el.classList.toggle('active',i===n));
+ document.querySelectorAll('.nav button').forEach((el,i)=>el.classList.toggle('active',i===n));
+ window.scrollTo({top:document.querySelector('.hero').offsetHeight,behavior:'smooth'});
+}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+document.querySelectorAll('.question .options:not(.multi)').forEach(group=>{
+ group.querySelectorAll('.option').forEach(btn=>btn.addEventListener('click',()=>{
+  group.querySelectorAll('.option').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected');
+ }));
+});
+document.querySelectorAll('.question .options.multi').forEach(group=>{
+ group.querySelectorAll('.option').forEach(btn=>btn.addEventListener('click',()=>btn.classList.toggle('selected')));
+});
+function normalize(s){return (s||'').replace(/[，。、「」『』\s]/g,'').toLowerCase()}
+function checkMission(n){
+ const section=document.querySelector(`[data-mission="${n}"]`);let correct=0,answered=0;
+ section.querySelectorAll('.question').forEach(q=>{
+  const key=q.dataset.q, expected=q.dataset.answer, fb=q.querySelector('.feedback');
+  if(q.querySelector('.options.multi')){
+   const selected=[...q.querySelectorAll('.option.selected')].map(x=>x.textContent.trim()).sort();
+   const exp=expected.split('、').sort();
+   const ok=selected.length===exp.length&&selected.every((x,i)=>x===exp[i]);
+   fb.innerHTML=ok?'<span class="good">✓ 完全正確！</span>':`<span class="bad">再想一想。</span> 正確重點：${expected}`;
+   q.querySelectorAll('.option').forEach(x=>{x.classList.remove('correct','wrong');if(exp.includes(x.textContent.trim()))x.classList.add('correct');else if(x.classList.contains('selected'))x.classList.add('wrong')});
+   if(selected.length){answered++;if(ok)correct++;} answers[key]=ok;
+  }else if(q.querySelector('.options')){
+   const selected=q.querySelector('.option.selected');
+   if(!selected){fb.innerHTML='<span class="bad">請先選擇一個答案。</span>';return}
+   const ok=normalize(selected.textContent)===normalize(expected);
+   fb.innerHTML=ok?'<span class="good">✓ 答對了！</span>':`<span class="bad">再試著回想課文。</span> 正確答案：${expected}`;
+   q.querySelectorAll('.option').forEach(x=>{x.classList.remove('correct','wrong');if(normalize(x.textContent)===normalize(expected))x.classList.add('correct');else if(x===selected)x.classList.add('wrong')});
+   answered++;if(ok)correct++;answers[key]=ok;
+  }else{
+   const val=q.querySelector('input').value.trim();
+   if(!val){fb.innerHTML='<span class="bad">請輸入你的想法。</span>';return}
+   const ok=val.length>=8;
+   fb.innerHTML=ok?'<span class="good">✓ 已完成作答！</span> 開放題請對照下方參考重點，自我檢視是否完整。':`<span class="bad">再多寫一些。</span> 建議至少寫出一個完整想法。參考重點：${expected}`;
+   answered++;if(ok)correct++;answers[key]=ok;
+  }
+ });
+ const all=section.querySelectorAll('.question').length;
+ if(answered===all){done.add(n);document.querySelectorAll('.nav button')[n].querySelector('.done').textContent='✓';}
+ updateProgress();
+ const old=section.querySelector('.mission-score');if(old)old.remove();
+ const score=document.createElement('p');score.className='mission-score good';score.textContent=`本關檢查：${correct} / ${all} 題符合判準（開放題以完成作答計入，請再自行核對內容）。`;
+ section.querySelector('.actions').after(score);
+}
+function updateProgress(){document.getElementById('progress').style.width=(done.size/total*100)+'%';document.getElementById('progressText').textContent=`${done.size} / ${total} 任務完成`}
+function showHints(n){document.getElementById('hint'+n).classList.toggle('show')}
+function showResult(){
+ const el=document.getElementById('finalResult');el.style.display='block';
+ const name=[document.getElementById('className').value,document.getElementById('seatNo').value,document.getElementById('studentName').value].filter(Boolean).join('　');
+ document.getElementById('resultName').textContent='學習者：'+(name||'尚未填寫姓名資料');
+ let totalQ=document.querySelectorAll('.question').length, attempted=Object.keys(answers).length, right=Object.values(answers).filter(Boolean).length;
+ document.getElementById('resultScore').textContent=`任務完成 ${done.size}/6｜已檢查 ${attempted}/${totalQ} 題｜符合判準 ${right} 題`;
+ document.getElementById('resultMsg').textContent=done.size===6?'恭喜完成森林尋水之旅！請回顧錯題，並再次思考如何在生活中珍惜自然。':'你已經走過一段旅程！尚有任務未完成，回到路線繼續探索吧。';
+ el.scrollIntoView({behavior:'smooth',block:'center'});
+}
+</script>
+</body></html>
