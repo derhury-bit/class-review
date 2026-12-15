@@ -139,7 +139,7 @@ footer{text-align:center;color:#738173;font-size:.82rem;padding:24px 12px}
    <section class="mission" data-mission="3">
     <div class="mission-head"><div class="number">04</div><div><h2>尋找水源地：小小水滴的大大價值</h2><p class="sub">摘要策略｜整理水源地的功能與消失原因</p></div></div>
     <div class="story">水源地的水量不大，卻是獵場中重要的水源，供應附近耕作、打獵的人，也提供部落飲水。</div>
-    <div class="question" data-q="q14" data-answer="唯一">
+    <div class="question" data-q="q14" data-answer="唯一的水源">
      <div class="qtitle">1. 水源地在獵場中的地位是？</div>
      <div class="options"><button class="option">眾多水源之一</button><button class="option">唯一的水源</button><button class="option">人工蓄水池</button></div><div class="feedback"></div>
     </div>
@@ -271,7 +271,7 @@ function checkMission(n){
    const val=q.querySelector('input').value.trim();
    if(!val){fb.innerHTML='<span class="bad">請輸入你的想法。</span>';return}
    const ok=val.length>=8;
-   fb.innerHTML=ok?'<span class="good">✓ 已完成作答！</span> 開放題請對照下方參考重點，自我檢視是否完整。':`<span class="bad">再多寫一些。</span> 建議至少寫出一個完整想法。參考重點：${expected}`;
+   fb.innerHTML=ok?'<span class="good">✓ 已記錄作答！</span> 本題為開放題，系統不會自動判斷內容，請對照參考重點自我檢視。':`<span class="bad">再多寫一些。</span> 建議至少寫出一個完整想法。參考重點：${expected}`;
    answered++;if(ok)correct++;answers[key]=ok;
   }
  });
@@ -279,7 +279,7 @@ function checkMission(n){
  if(answered===all){done.add(n);document.querySelectorAll('.nav button')[n].querySelector('.done').textContent='✓';}
  updateProgress();
  const old=section.querySelector('.mission-score');if(old)old.remove();
- const score=document.createElement('p');score.className='mission-score good';score.textContent=`本關檢查：${correct} / ${all} 題符合判準（開放題以完成作答計入，請再自行核對內容）。`;
+ const score=document.createElement('p');score.className='mission-score good';score.textContent=`本關檢查：${correct} / ${all} 題符合自動判分條件；開放題僅確認已作答，請自行核對內容。`;
  section.querySelector('.actions').after(score);
 }
 function updateProgress(){document.getElementById('progress').style.width=(done.size/total*100)+'%';document.getElementById('progressText').textContent=`${done.size} / ${total} 任務完成`}
