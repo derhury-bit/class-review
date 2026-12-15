@@ -272,7 +272,7 @@ function checkMission(n){
    if(!val){fb.innerHTML='<span class="bad">請輸入你的想法。</span>';return}
    const ok=val.length>=8;
    fb.innerHTML=ok?'<span class="good">✓ 已記錄作答！</span> 本題為開放題，系統不會自動判斷內容，請對照參考重點自我檢視。':`<span class="bad">再多寫一些。</span> 建議至少寫出一個完整想法。參考重點：${expected}`;
-   answered++;if(ok)correct++;answers[key]=ok;
+   answered++;answers[key]=null; // 開放題只確認作答，不以字數自動判定正確
   }
  });
  const all=section.querySelectorAll('.question').length;
